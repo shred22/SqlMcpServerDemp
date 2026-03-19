@@ -1,0 +1,21 @@
+# Environment
+.env
+.env.*
+
+.claude/*
+
+# Python virtual environment
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# uv
+.python-version
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log

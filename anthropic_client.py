@@ -116,13 +116,17 @@ async def run_conversation(user_prompt: str, mcp_tools: list, session) -> str:
         # Call the Anthropic API
         response = client.messages.create(**request_payload)
 
+        # Build a readable list of content blocks for debug logging
+        content_blocks = []
+        for block in response.content:
+            if block.type == "text":
+                content_blocks.append({"type": "text", "text": block.text})
+            elif block.type == "tool_use":
+                content_blocks.append({"type": "tool_use", "name": block.name, "input": block.input})
+
         logger.log_debug(log, f"API Response (turn {turn_number})", {
             "stop_reason": response.stop_reason,
-            "content_blocks": [
-                {"type": block.type, **({"text": block.text} if block.type == "text" else {}),
-                 **({"name": block.name, "input": block.input} if block.type == "tool_use" else {})}
-                for block in response.content
-            ]
+            "content_blocks": content_blocks
         })
 
         log.info(f"Response stop_reason: {response.stop_reason}")
